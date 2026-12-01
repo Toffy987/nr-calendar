@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปฏิทินกิจกรรม วิทยาลัยเทคนิคนางรอง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="auth">
+<div class="auth card">
+  <h1>ปฏิทินกิจกรรม<br>วิทยาลัยเทคนิคนางรอง</h1>
+  <p>ลงทะเบียนหรือเข้าสู่ระบบเพื่อดูตารางกิจกรรมของวิทยาลัย</p>
+  <div class="tabs">
+    <button id="tab-login" class="on" type="button">เข้าสู่ระบบ</button>
+    <button id="tab-register" class="ghost" type="button">สมัครสมาชิก</button>
+  </div>
+
+  <form id="login">
+    <label for="l-email">อีเมล</label><input id="l-email" name="email" type="email" required autocomplete="email">
+    <label for="l-pass">รหัสผ่าน</label><input id="l-pass" name="password" type="password" required autocomplete="current-password">
+    <p><button type="submit">เข้าสู่ระบบ</button></p>
+  </form>
+
+  <form id="register" hidden>
+    <label for="r-id">รหัสนักศึกษา / รหัสบุคลากร</label><input id="r-id" name="student_id" required>
+    <label for="r-name">ชื่อ-นามสกุล</label><input id="r-name" name="full_name" required>
+    <label for="r-dep">แผนกวิชา</label><input id="r-dep" name="department" required>
+    <label for="r-email">อีเมล</label><input id="r-email" name="email" type="email" required autocomplete="email">
+    <label for="r-pass">รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)</label><input id="r-pass" name="password" type="password" minlength="6" required autocomplete="new-password">
+    <p><button type="submit">สมัครสมาชิก</button></p>
+  </form>
+  <p id="msg" class="msg" role="status"></p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

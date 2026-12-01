@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปฏิทินกิจกรรม | วิทยาลัยเทคนิคนางรอง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="calendar">
+<header class="top">
+  <h1>ปฏิทินกิจกรรม วิทยาลัยเทคนิคนางรอง</h1>
+  <div><span id="who"></span><button id="logout" class="ghost" type="button">ออกจากระบบ</button></div>
+</header>
+<main>
+  <section aria-label="ปฏิทินรายเดือน">
+    <div class="nav">
+      <button id="prev" class="ghost" type="button" aria-label="เดือนก่อนหน้า">‹</button>
+      <h2 id="title"></h2>
+      <button id="next" class="ghost" type="button" aria-label="เดือนถัดไป">›</button>
+    </div>
+    <div id="grid" class="grid"></div>
+  </section>
+  <section aria-label="รายการกิจกรรม">
+    <div class="nav"><h2>กิจกรรมในเดือนนี้</h2><button id="add" class="adm" type="button">+ เพิ่มกิจกรรม</button></div>
+    <div id="list"></div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <form id="form">
+    <h2 id="dlg-title">เพิ่มกิจกรรม</h2>
+    <input type="hidden" name="id">
+    <label for="f-name">ชื่อกิจกรรม</label><input id="f-name" name="activity_name" required>
+    <label for="f-date">วันที่จัดกิจกรรม</label><input id="f-date" name="activity_date" type="date" required>
+    <label for="f-loc">สถานที่</label><input id="f-loc" name="location">
+    <label for="f-desc">รายละเอียด</label><textarea id="f-desc" name="description" rows="3"></textarea>
+    <p id="fmsg" class="msg" role="status"></p>
+    <p><button type="submit">บันทึก</button> <button type="button" id="cancel" class="ghost">ยกเลิก</button></p>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
